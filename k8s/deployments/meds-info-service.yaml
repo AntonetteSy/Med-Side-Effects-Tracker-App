@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: meds-info-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: meds-info-service
+  template:
+    metadata:
+      labels:
+        app: meds-info-service
+    spec:
+      containers:
+      - name: meds-info-service
+        image: your-registry/meds-info-service:latest
+        ports:
+        - containerPort: 5001
+        envFrom:
+        - configMapRef:
+            name: app-config
+      readinessProbe:
+          httpGet:
+            path: /health
+            port: 5001
+          initialDelaySeconds: 5
+          periodSeconds: 10
+---
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: meds-info-service
+spec:
+  selector:
+    app: meds-info-service
+  ports:
+    - name: http
+      port: 5001
+      targetPort: 5001
+      protocol: TCP
+  type: ClusterIP

@@ -1,0 +1,114 @@
+.home-bg {
+  background-color: rgba(13, 202, 240, 0.15);
+  background-color: #CAF0F8;
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+  padding-top: 50px;
+  text-align: center;
+}
+
+.feature-card {
+  background-color: transparent;
+}
+
+.feature-icon, .dashboard-icon {
+  filter: invert(64%) sepia(81%) saturate(2724%) hue-rotate(155deg) brightness(95%) contrast(90%);
+}
+
+.feature-text, .title, .blue {
+  color: #03045E;
+}
+
+.home-btn {
+  border-color: #03045E;
+  color: #03045E;
+}
+
+.home-btn-secondary {
+  background-color: #03045E;
+}
+
+.home-btn, .home-btn-secondary {
+  width: 30vw;
+  max-width: 250px;
+}
+
+.login-card {
+  min-width: 230px;
+  width: 40vw;
+  max-width: 450px;
+}
+
+.top-header {
+  background-color: #03045E;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+}
+
+.dropdown {
+  color: #90E0EF;
+  background-color: #03045E;
+}
+
+.page-content {
+  padding: 75px 1rem 20px 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+  flex-grow: 1;
+}
+
+.dashboard-card {
+  min-width: 230px;
+  width: 50%;
+  max-width: 300px;
+}
+
+.dashboard-icon {
+  width: 50px;
+}
+
+.form-bg {
+  background-color: #03045E;
+  min-width: 25vw;
+}
+
+.modal-backdrop {
+  position: fixed;
+  top:0; left:0; right:0; bottom:0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-box {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  width: 300px;
+  max-width: 90%;
+}
+.modal-box input {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 576px) {
+  .header-title {
+    display: none;
+  }
+}

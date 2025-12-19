@@ -1,0 +1,36 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: logs-service
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: logs-service
+  template:
+    metadata:
+      labels:
+        app: logs-service
+    spec:
+      containers:
+      - name: logs-service
+        image: your-registry/logs-service:latest
+        ports:
+        - containerPort: 5002
+        envFrom:
+        - secretRef:
+            name: logs-db-secret
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: logs-service
+spec:
+  selector:
+    app: logs-service
+  ports:
+    - name: http
+      port: 5002
+      targetPort: 5002
+      protocol: TCP
+  type: ClusterIP

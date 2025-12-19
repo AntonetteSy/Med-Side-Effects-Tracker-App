@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  mariadb:
+    image: mariadb:latest
+    restart: always
+    env_file:
+      - ./.env
+    volumes:
+      - ./mariadb/data:/var/lib/mysql
+      - ./mariadb/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "3306:3306"
+    command: --bind-address=0.0.0.0 # WARNING: for ease of demo only; allows connections from any IP
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    restart: always
+    environment:
+      PMA_HOST: mariadb
+      PMA_PORT: 3306
+      PMA_USER: root
+      PMA_PASSWORD: # add-your-own-password
+    ports:
+      - "8082:80"
+    depends_on:
+      - mariadb
+
+  mongo:
+    image: mongo:latest
+    restart: always
+    env_file:
+      - ./.env
+    volumes:
+      - ./mongo/data:/data/db
+    ports:
+      - "27017:27017"
+    command: ["mongod", "--bind_ip_all"] # WARNING: for ease of demo only; allows connections from any IP
